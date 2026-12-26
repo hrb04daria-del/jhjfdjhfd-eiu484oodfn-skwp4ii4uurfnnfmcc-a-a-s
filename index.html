@@ -3,51 +3,130 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>Хроники Люмьера</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--gold:#e6b800;--tx:#e8ecf8}
+/* ============================================================
+   ЦВЕТА И ШРИФТЫ САЙТА. Всё меняется только здесь, в этом блоке.
+   Палитра взята с вашей картинки (микроцемент); розовый используется минимально.
+   ============================================================ */
+:root{
+  --bg1:#3a3733;      /* фон, верх (тёплый тёмно-серый, Dark Grey) */
+  --bg2:#151516;      /* фон, низ (почти Black) */
+  --panel:#ffffff10;  /* плашки-секции */
+  --panel2:#00000040; /* внутренние тёмные плашки */
+  --tx:#f1ede6;       /* основной текст (Off White) */
+  --mute:#bdb5a9;     /* второстепенный текст */
+  --accent:#dcc9a8;   /* главный акцент: заголовки, рамки (Cream Buff) */
+  --btn1:#e6d6b8;     /* кнопка: светлый край */
+  --btn2:#c3ac84;     /* кнопка: тёмный край */
+  --on-accent:#1f1b16;/* текст на кнопках (тёмный, для контраста) */
+  --line:#dcc9a855;   /* тонкие рамки */
+  --moss:#8f8466;     /* вторичный (Moss Green), для мелких деталей */
+  --rose:#eaa9a1;     /* розовый: только предупреждения и отметки */
+  --field:#1f1e1d;    /* поля ввода и окна */
+  /* Шрифты. Mirador платный и нигде не подключён, поэтому после него стоит Playfair Display (бесплатный, с кириллицей).
+     Outfit не содержит русских букв, поэтому русский текст рисуется следующим в списке: Helvetica. */
+  --fh:'Mirador','Playfair Display',Georgia,serif;
+  --fb:'Outfit','Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+/* Если вы купили Mirador: положите файлы в папку fonts и уберите комментарий вокруг блока ниже.
+@font-face{font-family:'Mirador';src:url('fonts/Mirador-SemiBold.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Mirador';src:url('fonts/Mirador-Bold.woff2') format('woff2');font-weight:700;font-display:swap}
+*/
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#1a2a6c,#070c20 70%) fixed;color:var(--tx);font:16px/1.5 system-ui,sans-serif;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
-h1,h3,.logo{font-family:'Cormorant Garamond',Georgia,serif;color:var(--gold);margin:.2em 0}
-header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid #e6b80055;flex-wrap:wrap}
-.logo{font-size:22px;font-weight:700}
+body{margin:0;background:radial-gradient(ellipse at top,var(--bg1),var(--bg2) 75%) fixed;color:var(--tx);font:16px/1.55 var(--fb);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+h1,h3,h4,.logo{font-family:var(--fh);color:var(--accent);margin:.3em 0;font-weight:700}
+h4{font-size:1.05em;margin:1em 0 .3em}
+p{margin:.5em 0}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-size:23px}
 nav{display:flex;gap:6px;overflow-x:auto;padding:8px 10px}
-nav button{background:#ffffff0d;color:var(--tx);border:1px solid #e6b80044;border-radius:20px;padding:8px 14px;white-space:nowrap}
-nav button.on{background:var(--gold);color:#1a1200}
-main{padding:10px;max-width:920px;margin:auto}
-section,.poster{border:1px solid #e6b80066;border-radius:6px;padding:14px;margin:10px 0;background:#ffffff08;box-shadow:0 0 28px #4a7bff22}
-.poster{border:3px double var(--gold);text-align:center}
-.b,.b2,.ic{border:0;border-radius:6px;padding:10px 16px;font-weight:700;cursor:pointer;margin:3px}
-.b{background:linear-gradient(#f3cf4a,#c99a00);color:#1a1200}
-.b2,.ic{background:#ffffff14;color:var(--tx)}
-.dis{opacity:.45}.warn{outline:2px solid #e0243f}.red{color:#ff5a6e;font-weight:700}
+nav button{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:20px;padding:8px 15px;white-space:nowrap;font:500 15px var(--fb);cursor:pointer}
+nav button.on{background:var(--accent);color:var(--on-accent);font-weight:700}
+main{padding:10px;max-width:960px;margin:auto}
+section,.poster{border:1px solid var(--line);border-radius:8px;padding:14px;margin:10px 0;background:var(--panel)}
+.poster{border:2px solid var(--accent);text-align:center;box-shadow:inset 0 0 0 4px #00000030}
+.b,.b2,.ic{border:0;border-radius:8px;padding:10px 16px;font:600 15px var(--fb);cursor:pointer;margin:3px}
+.b{background:linear-gradient(var(--btn1),var(--btn2));color:var(--on-accent)}
+.b2,.ic{background:var(--panel);color:var(--tx);border:1px solid var(--line)}
+.b2.on{background:var(--accent);color:var(--on-accent)}
+.dis{opacity:.5}.warn{outline:2px solid var(--rose)}.red{color:var(--rose);font-weight:600}.mute{color:var(--mute);font-size:.92em}
 .ch.b{display:block;width:100%;text-align:left;margin:6px 0}.ch small{display:block;font-weight:400}
-input,select,textarea{background:#0a1230;color:var(--tx);border:1px solid #e6b80055;border-radius:6px;padding:9px;margin:3px;max-width:100%}
-.login{max-width:320px;margin:15vh auto;text-align:center}.login input{display:block;width:100%}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
-.rc,.cd{border:2px solid var(--c);border-radius:4px;padding:10px;text-align:center;background:linear-gradient(#0d1740,#070c20);box-shadow:0 0 16px var(--c);animation:pop .5s both}
-.rc i,.cd i{color:var(--c);font-style:normal;display:block}.rc small,.cd small{display:block;opacity:.8}
-.rc.big{grid-column:1/-1;font-size:1.4em;animation:pop .8s both,glow 1s 3}
+input,select,textarea{background:var(--field);color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:9px;margin:3px;max-width:100%;font:16px var(--fb)}
+input::placeholder{color:var(--mute)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.row small{color:var(--mute)}
+
+/* вход */
+.welcome{max-width:360px;margin:10vh auto;text-align:center;padding:0 16px}
+.welcome h1{font-size:64px;line-height:1;margin:.1em 0}
+.eyebrow{text-transform:uppercase;letter-spacing:.25em;color:var(--mute);font-size:13px;margin:0}
+.tag{color:var(--accent);font-family:var(--fh);font-size:20px;margin:0 0 24px}
+.lbox input{display:block;width:100%;margin:6px 0}.lbox .b{width:100%;margin:8px 0}
+.hint{color:var(--mute);font-size:14px;margin-top:22px}
+
+/* сетка и карточки */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.pw{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;border-radius:6px;background:linear-gradient(#45423d,#242321)}
+.pw img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 3.2em var(--fh);color:#ffffff30}
+.rc,.cd{border:2px solid var(--c);border-radius:8px;padding:8px;text-align:center;background:linear-gradient(#2d2b29,#1a1a1a);box-shadow:0 0 18px -6px var(--c);animation:pop .5s both}
+.rc i,.cd i,.cap i{color:var(--c);font-style:normal;display:block;letter-spacing:.1em}
+.rc small,.cd small{display:block;color:var(--mute)}.rc .dsc{font-size:12px}
+.rc .pw,.cd .pw{margin-bottom:6px}
+.rc b,.cd b{font-family:var(--fh)}
+.rc.big{grid-column:1/-1;font-size:1.3em;animation:pop .8s both,glow 1s 3}
+.rc.big .pw{max-width:300px;margin:0 auto 8px}
 .cd.dead{filter:grayscale(1);border-style:dashed}
-#fx{display:none;position:fixed;inset:0;background:#050813f5;z-index:50;overflow:auto;padding:16px}#fx.on{display:block}
+
+/* переворачивающиеся карточки коллекции */
+.cards{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.flip{perspective:1000px;aspect-ratio:3/4.3;cursor:pointer}
+.fi{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .fi{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:2px solid var(--c);border-radius:8px;overflow:hidden;background:linear-gradient(#2d2b29,#1a1a1a);box-shadow:0 0 18px -6px var(--c)}
+.front .pw{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.cap{position:absolute;left:0;right:0;bottom:0;padding:34px 8px 9px;text-align:center;background:linear-gradient(transparent,#000000e6)}
+.cap b{display:block;font-family:var(--fh);font-size:15px;line-height:1.2}
+.mini{position:absolute;top:6px;right:6px;display:flex;flex-direction:column;gap:4px}
+.mini .pw{width:34px;aspect-ratio:1/1;border:1.5px solid var(--c);border-radius:50%;background:#2d2b29}
+.back{transform:rotateY(180deg);padding:10px;font-size:13px;line-height:1.35;text-align:center;overflow:auto;display:flex;flex-direction:column;gap:3px;align-items:center}
+.back .nm{font-family:var(--fh);font-size:16px;color:var(--accent)}.back i{color:var(--c);font-style:normal}.back small{color:var(--mute)}.back p{margin:2px 0}
+.back .b{margin-top:auto;padding:7px 14px}
+
+/* окно «Больше» и воспоминания */
+.sheet{background:var(--field);border:1px solid var(--accent);border-radius:10px;max-width:620px;width:100%;max-height:92vh;overflow:auto;padding:18px;position:relative}
+.sheet .x{position:absolute;top:8px;right:8px;padding:4px 10px}
+.trio{display:flex;gap:10px;justify-content:center;margin:10px 0}
+.slot{flex:1;max-width:150px;text-align:center}.slot .pw{border:2px solid var(--line)}.slot small{display:block;color:var(--mute);font-size:12px;margin-top:3px}
+.slot.no img{filter:brightness(0);opacity:.35}
+.facts{padding-left:18px;margin:.3em 0}.facts li{margin:.35em 0}.facts li.lock{color:var(--mute);font-style:italic;list-style:none;margin-left:-18px}
+
+/* сюжет */
+.say{display:flex;gap:12px;align-items:flex-start;margin:10px 0}
+.sp{margin:0;width:96px;flex:none;text-align:center}.sp .pw{border:2px solid var(--accent)}.sp figcaption{font:600 13px var(--fb);color:var(--accent);margin-top:3px}
+.bub{flex:1;background:var(--panel2);border-left:3px solid var(--accent);padding:8px 12px;border-radius:6px}.bub b{color:var(--accent);font-family:var(--fh)}
+.nar{font-style:italic}
+.scene{width:100%;max-height:50vh;object-fit:cover;border-radius:8px;margin-bottom:8px}
+
+/* анимация круток */
+#fx{display:none;position:fixed;inset:0;background:#0e0e0ff2;z-index:50;overflow:auto;padding:16px}#fx.on{display:block}
 .skip{position:fixed;top:12px;right:12px;z-index:60}
 .stage{min-height:60vh;display:flex;align-items:center;justify-content:center;flex-direction:column}
 .stage .grid{width:100%}
-.lamp{width:90px;height:90px;border-radius:50%;background:radial-gradient(#fff,#7fb0ff 40%,transparent 70%);animation:pulse .5s infinite alternate}
+.lamp{width:90px;height:90px;border-radius:50%;background:radial-gradient(#fff,#e6d6b8 40%,transparent 70%);animation:pulse .5s infinite alternate}
 .flash{width:100vmax;height:100vmax;position:fixed;background:radial-gradient(var(--c),transparent 65%);animation:fl 1s both}
-.env{width:120px;height:80px;background:#f2e6c9;border-radius:4px;position:relative;animation:drop 1s both}
+.env{width:120px;height:80px;background:#ece2cf;border-radius:4px;position:relative;animation:drop 1s both}
 .env:after{content:'';position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:var(--c)}
 .shake{animation:sh .1s 8}
-.modal{position:fixed;inset:0;background:#000a;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
-.box{background:#0d1740;border:2px solid var(--gold);padding:18px;max-width:380px;border-radius:6px}.box.danger{border-color:#e0243f}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0d1740;border:1px solid var(--gold);padding:10px 16px;border-radius:6px;display:none;z-index:99;max-width:90vw}#toast.on{display:block}
-img{max-width:100%}.rc img,.cd img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:3px;margin-bottom:6px}
-.pt{float:left;width:90px;margin:0 12px 8px 0;border:2px solid var(--gold);border-radius:4px}
-.scene{width:100%;max-height:50vh;object-fit:cover;border-radius:6px;margin-bottom:8px}
+.modal{position:fixed;inset:0;background:#000b;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+.box{background:var(--field);border:2px solid var(--accent);padding:18px;max-width:380px;border-radius:10px}.box.danger{border-color:var(--rose)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--field);border:1px solid var(--accent);padding:10px 16px;border-radius:8px;display:none;z-index:99;max-width:90vw}#toast.on{display:block}
+img{max-width:100%}
 @keyframes pop{from{opacity:0;transform:scale(.8)}}@keyframes pulse{from{opacity:.4;transform:scale(.8)}to{opacity:1;transform:scale(1.15)}}
 @keyframes fl{0%{opacity:0}30%{opacity:1}100%{opacity:.2}}@keyframes drop{from{transform:translateY(-120px);opacity:0}}
 @keyframes sh{50%{transform:translateX(6px)}}@keyframes glow{50%{box-shadow:0 0 40px var(--c)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app"></div><div id="fx"></div><div id="toast"></div>
 <script type="module" src="js/game.js"></script></body></html>
